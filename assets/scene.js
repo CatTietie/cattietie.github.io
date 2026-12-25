@@ -4859,7 +4859,7 @@ animate();
       finishBootPhotos([], {});
     }
   }, 2000);
-  idbGetState().then(function(record){
+  Promise.resolve(null).then(function(record){
     if (restoreDone) return;
     restoreDone = true;
     clearTimeout(restoreTimer);
