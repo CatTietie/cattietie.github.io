@@ -606,7 +606,9 @@ function setMusic(on){ on = false;
 }
 document.getElementById('setMusic').addEventListener('change', function(e){ setMusic(e.target.checked); });
 document.getElementById('btnMusic').addEventListener('click', function(e){ e.stopPropagation();
-  if (parent !== window) parent.postMessage({fx:'toggleBgm'},'*'); });
+  if (parent !== window){ try{ parent.document.getElementById('bgmBtn').click(); }
+    catch(err){ parent.postMessage({fx:'toggleBgm'},'*'); } }
+});
 
 /* ================= buttons / drag / tap ================= */
 window.__fxSetMode = setMode;
