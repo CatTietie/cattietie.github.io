@@ -64,12 +64,7 @@ function pushToTree(){ var w=fx(); if(!w||!w.__fxAddPhoto) return;
   w.__pushed = w.__pushed || [];
   PHOTOS.slice(0,40).forEach(function(u){ if(w.__pushed.indexOf(u)>=0) return;
     try{ w.__fxAddPhoto(u,{persist:false}); w.__pushed.push(u); }catch(e){} }); }
-function bindFrameClicks(){ try{ var d=frame.contentDocument;
-  if(d && !d.__fxMusicBound){ d.__fxMusicBound=true;
-    d.addEventListener('click',function(e){ if(e.target && e.target.id==='btnMusic') toggle(); },true); }
-}catch(e){} }
-frame.addEventListener('load',function(){ setTimeout(pushToTree,120); bindFrameClicks(); });
-setTimeout(bindFrameClicks,200); setTimeout(bindFrameClicks,1200);
+frame.addEventListener('load',function(){ setTimeout(pushToTree,120); });
 function add(url){ if(!url||PHOTOS.indexOf(url)>=0) return; PHOTOS.push(url); save(); pushToTree();
   $('upStatus').textContent='已挂上 '+PHOTOS.length+' 张照片';
   fetch(API+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},
