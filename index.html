@@ -7,8 +7,8 @@
   font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
 #fxFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
 #topBar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
-  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:linear-gradient(#000a,transparent)}
-.btn{border:1px solid #344051;background:rgba(21,27,38,.88);color:#e8edf4;border-radius:6px;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:linear-gradient(#000a,transparent);pointer-events:none}
+.btn{pointer-events:auto;border:1px solid #344051;background:rgba(21,27,38,.88);color:#e8edf4;border-radius:6px;
   padding:6px 11px;font-size:12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .btn.primary{border-color:#5fb8a8;background:#2b665e;color:#eafff9}
 .btn.gold{border-color:#D4A24A;background:rgba(84,62,26,.85);color:#ffe8bd}
